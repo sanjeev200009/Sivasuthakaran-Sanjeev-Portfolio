@@ -1,0 +1,129 @@
+/* The tall section is the scroll distance; the stage stays pinned in the middle of
+   the screen while it passes, so the scene has time to play. */
+.lc-section {
+  position: relative;
+  height: 220vh;
+  background: var(--sublevel-k);
+}
+
+.lc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 0 var(--sublevel-gutter);
+}
+
+.lc-text {
+  max-width: 62rem;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 3rem);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--sublevel-w1);
+}
+
+.lc-word { position: relative; display: inline-block; will-change: transform; }
+.lc-label {
+  position: relative;
+  color: color-mix(in srgb, var(--lc, transparent) calc(var(--lc-tint, 0) * 100%), var(--sublevel-w1));
+}
+.lc-mark { position: absolute; pointer-events: none; }
+
+.lc-select {
+  inset: 2px -6px;
+  border: 1px solid var(--lc);
+  background: color-mix(in srgb, var(--lc) 10%, transparent);
+}
+.lc-select i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--lc);
+  border-radius: 50%;
+  background: var(--sublevel-k);
+}
+.lc-select i:nth-child(1) { left: -4px; top: -4px; }
+.lc-select i:nth-child(2) { right: -4px; top: -4px; }
+.lc-select i:nth-child(3) { left: -4px; bottom: -4px; }
+.lc-select i:nth-child(4) { right: -4px; bottom: -4px; }
+
+.lc-underline {
+  left: 0;
+  right: 0;
+  bottom: 0.18em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lc);
+  transform-origin: left;
+}
+
+.lc-highlight {
+  inset: 0.18em -4px;
+  background: color-mix(in srgb, var(--lc) 28%, transparent);
+  transform-origin: left;
+}
+
+.lc-ring { left: -14px; top: 0; overflow: visible; }
+.lc-ring ellipse {
+  fill: none;
+  stroke: var(--lc);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.lc-layer { position: absolute; inset: 0; pointer-events: none; }
+
+.lc-trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lc-trail path { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 6; }
+
+/* Hidden until GSAP places it; stays hidden for reduced motion. */
+.lc-cursor { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+.lc-float { position: relative; will-change: transform; }
+.lc-arrow { display: block; position: relative; transform-origin: 1px 1px; }
+
+.lc-badge,
+.lc-note {
+  position: absolute;
+  left: 14px;
+  white-space: nowrap;
+  border-radius: 6px;
+  background: var(--lc);
+  color: #fff;
+  font: 600 12px/1 var(--font-display);
+}
+.lc-badge { top: 18px; padding: 6px 9px; }
+.lc-note {
+  top: 50px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  transform-origin: left top;
+  box-shadow: 0 10px 24px -8px var(--lc);
+}
+
+.lc-ripple {
+  position: absolute;
+  left: -19px;
+  top: -19px;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--lc);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-section { height: auto; }
+  .lc-note { display: none; }
+}
+
+@media (max-width: 640px) {
+  .lc-badge { font-size: 10px; padding: 4px 6px; }
+}
